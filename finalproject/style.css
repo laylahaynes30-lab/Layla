@@ -1,0 +1,91 @@
+body {
+    background-color: #f1e8fc;
+    color: #333;
+    font-family: Ariel, sans-serif;
+    margin: 0;
+}
+
+header {
+    background-color: #d9c8ee;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+nav a:hover {
+    color: #333;
+    margin: 10px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgba(245, 245, 245, 0.986);
+    border-radius: 10px;
+}
+
+h2 {
+    color: #76559b;
+}
+
+.cards {
+    display: flex;
+    gap: 15px;
+}
+
+.cards section, .box {
+    background-color: #eee6f7;
+    padding: 15px;
+    border-radius: 8px;
+    flex: 1;
+}
+
+button {
+    background-color: #896bb0;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #68488f;
+}
+
+#game {
+    display: grid;
+    grid-template-columns: repeat(4, 70px);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#game .card {
+    height: 70px;
+    font-size: 24px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+@media (max-width: 600px) {
+    .cards {
+        flex-direction: column;
+    }
+
+    main { 
+        margin: 15px;
+    }
+}
