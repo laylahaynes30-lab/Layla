@@ -37,7 +37,7 @@ if (game) {
 
         for (var i = 0; < cards.length; i++) {
             cards.[i].textContent = "?";
-            cards.[i].disabled = "flase";
+            cards[i].disabled = "flase";
             cards.[i].dataset.picture = pictures[i];
             cards.[i].onclick = flipCard
         }
