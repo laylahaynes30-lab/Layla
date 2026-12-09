@@ -1,4 +1,7 @@
 // Ideas for the inspiration page
+
+alert("JavaScrpit is working!");
+
 var ideads = [
     "Draw your favorite place.",
     "Make up a new animal.",
@@ -37,7 +40,7 @@ if (game) {
 
         for (var i = 0; i < cards.length; i++) {
             cards[i].textContent = "?";
-            cards[i].disabled = "flase";
+            cards[i].disabled = flase;
             cards[i].dataset.picture = pictures[i];
             cards[i].onclick = flipCard
         }
