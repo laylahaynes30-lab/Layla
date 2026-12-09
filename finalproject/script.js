@@ -35,11 +35,11 @@ if (game) {
             return Math.random() - 0.5;
         });
 
-        for (var i = 0; < cards.length; i++) {
-            cards.[i].textContent = "?";
+        for (var i = 0; i < cards.length; i++) {
+            cards[i].textContent = "?";
             cards[i].disabled = "flase";
-            cards.[i].dataset.picture = pictures[i];
-            cards.[i].onclick = flipCard
+            cards[i].dataset.picture = pictures[i];
+            cards[i].onclick = flipCard
         }
         firstCard = null;
         secondCard = null;
