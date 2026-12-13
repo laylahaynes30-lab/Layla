@@ -1,105 +1,99 @@
-// Ideas for the inspiration page
 
-alert("JavaScrpit is working!");
+const cardGrid = document.getElementById("card-grid");
+const movesText = document.getElementById("moves");
+const message = document.getElementById("message");
+const restartButton = document.getElementById("restart");
 
-var ideads = [
-    "Draw your favorite place.",
-    "Make up a new animal.",
-    "Create a picture using three colors.",
-    "Design your dream room.",
-    "Write a short story about a mystery."
-];
+let firstCard = null;
+let secondCard = null;
+let moves = 0;
+let matches = 0;
+let locked = false;
 
-// Insperation button
-var ideaButton = document.getElementById("new-prompt");
+const symbols = ["★", "♥", "☀", "♫", "●", "◆"];
 
-if (ideaButton) {
-    ideaButton.oneclick = function() {
-        var randomNumber = Math.floor(Math.random) * ideads.length;
+function startGame() {
+    cardGrid.innerHTML = "";
 
-        document.getElementById("prompt").textContent = ideas[randomNumber];
-    };
-}
+    firstCard = null;
+    secondCard = null;
+    moves = 0;
+    matches = 0;
+    locked = false;
 
-// Memory Game
-var game = document.getElementById("game");
+    movesText.textContent = moves;
+    message.textContent = "";
 
-if (game) {
-    var pictures = ["⭐️", "🌸", "⭐️", "🌸", "🍎", "🍎", "🐦‍🔥", "🐦‍🔥"]
-    var cards = document.getElementsByClassName("card");
-    var firstCard = null;
-    var secondCard = null;
-    var moves = 0;
-    var locked = false;
+    let cards = [...symbols, ...symbols];
 
-    function startGame() {
-        // Mix Up the pictures
-        pictures.sort(function() {
-            return Math.random() - 0.5;
+    cards.sort(() => Math.random() - 0.5);
+
+    cards.forEach(function(symbol) {
+        let card = document.createElement("button");
+
+        card.classList.add("card");
+        card.textContent = "?";
+        card.dataset.symbol = symbol;
+
+        card.addEventListener("click", function() {
+            flipCard(card);
         });
 
-        for (var i = 0; i < cards.length; i++) {
-            cards[i].textContent = "?";
-            cards[i].disabled = flase;
-            cards[i].dataset.picture = pictures[i];
-            cards[i].onclick = flipCard
-        }
+        cardGrid.appendChild(card);
+    });
+}
+
+function flipCard(card) {
+    if (locked || card.classList.contains("matched")) {
+        return;
+    }
+
+    if (card === firstCard) {
+        return;
+    }
+
+    card.textContent = card.dataset.symbol;
+
+    if (firstCard === null) {
+        firstCard = card;
+    } else {
+        secondCard = card;
+        moves++;
+        movesText.textContent = moves;
+
+        checkMatch();
+    }
+}
+
+function checkMatch() {
+    if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        matches++;
+
         firstCard = null;
         secondCard = null;
-        moves = 0;
-        locked = false;
 
-        document.getElementById("moves").textContent = moves;
-        document.getElementById("message").textContent = "Find the mathcing pairs!";
-    }
-    function flipCard() {
-        if (locked || this.textContent !== "?") {
+        if (matches === symbols.length) {
+            message.textContent = "You won! Great job!";
         }
 
-        this.textContent = this.dataset.picture;
+    } else {
+        locked = true;
 
-        if (firstCard == null) {
-            firstCard = this;
-        } else {
-            secondCard = this;
-            moves++;
+        setTimeout(function() {
+            firstCard.textContent = "?";
+            secondCard.textContent = "?";
 
-            document.getElementById("moves").textContent = moves;
+            firstCard = null;
+            secondCard = null;
 
-            if  (firstCard.dataset.picture === secondCard.dataset.picture) {
-                firstCard.disabled = true;
-                secondCard.disabled = true;
-
-                firstCard = null;
-                secondCard = null;
-
-                var finished = true;
-
-                for (var i = 0; i < cards.length; i++) {
-                    if (!cards[i].disabled) {
-                        finished = false;
-                    }
-                }
-
-                if (finished) {
-                    document.getElementById("message").textContent = "You found all the pairs!";
-                }
-            } else {
-                locked = true;
-
-                setTimeout(function() {
-                    firstCard.textContent = "?"
-                    secondCard.textContent = "?"
-
-                    firstCard = null;
-                    secondCard = null;
-                    locked = false;
-                }, 1000);
-            }
-        }
+            locked = false;
+        }, 1000);
     }
-
-    document.getElementById("restart").onclick = startGame;
-
-    startGame();
 }
+
+restartButton.addEventListener("click", startGame);
+
+startGame();
