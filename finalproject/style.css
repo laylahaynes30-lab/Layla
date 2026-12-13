@@ -86,7 +86,10 @@ button {
         margin: 15px;
     }
 
-    #card-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
+   #card-grid .card {
+    height: 160px !important;
+    min-height: 160px;
+    font-size: 50px !important;
+    width: 100%;
+}
 }
