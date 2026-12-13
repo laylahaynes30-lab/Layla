@@ -1,44 +1,36 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Creative Corner - Game</title>
+    <title>Memory Game</title>
     <link rel="stylesheet" href="style.css">
-    <script src="./script.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-<header>
-    <h1>Creative Corner</h1>
     <nav>
-        <a href="index.html">Home</a>
-        <a href="inspiration.html">Insperation</a>
-        <a href="play.html">Game</a>
+        <a href="../index.html">Home</a>
+        <a href="inspiration.html">About Me</a>
+        <a href="play.html">Memory Game</a>
     </nav>
-</header>
 
-<main>
-    <h2>Memory Match Game</h2>
-    <p>Click two cards to find matching pictures!</p>
+    <div class="container">
+        <h1>Memory Card Game</h1>
 
-    <p>Moves: <span id="moves">0</span></p>
+        <p>Click two cards to find matching pairs.</p>
 
-    <div id="game">
-        <button class="card">?</button>
-        <button class="card">?</button>
-        <button class="card">?</button>
-        <button class="card">?</button>
-        <button class="card">?</button>
-        <button class="card">?</button>
-        <button class="card">?</button>
-        <button class="card">?</button>
+        <p>Moves: <span id="moves">0</span></p>
+
+        <div id="card-grid"></div>
+
+        <h2 id="message"></h2>
+
+        <button id="restart">Restart Game</button>
     </div>
 
-    <p id="message">Find the matching pairs!</p>
-
-    <button id="restart">Restart Game</button>
-</main>
-
-<footer>Made for my website project</footer>
+    <footer>
+        <p>Created by [Your Name]</p>
+    </footer>
 
 </body>
 </html>
