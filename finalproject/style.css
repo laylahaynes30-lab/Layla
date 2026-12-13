@@ -1,115 +1,92 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Memory Game</title>
-    <script src="script.js" defer></script>
+body {
+    background-color: #f4f3ef;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+nav {
+    background-color: #d9ded5;
+    padding: 15px;
+    text-align: center;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background-color: #f4f3ef;
-            display: flex;
-            flex-direction: column;
-        }
+nav a {
+    color: #333333;
+    text-decoration: none;
+    margin: 15px;
+}
 
-        nav {
-            background-color: #d9ded5;
-            padding: 15px;
-            text-align: center;
-        }
+nav a:hover {
+    text-decoration: underline;
+}
 
-        nav a {
-            color: #333333;
-            margin: 15px;
-            text-decoration: none;
-        }
+.container {
+    background-color: white;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 8px;
+}
 
-        .container {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding: 15px;
-            text-align: center;
-        }
+h1 {
+    color: #536354;
+}
 
-        h1 {
-            color: #536354;
-            margin: 10px;
-        }
+h2 {
+    color: #657565;
+}
 
-        #card-grid {
-            flex: 1;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            gap: 15px;
-            margin: 15px auto;
-            width: 100%;
-        }
+p, li {
+    line-height: 1.6;
+}
 
-        .card {
-            width: 100%;
-            height: 100%;
-            min-height: 100px;
-            font-size: 55px;
-            background-color: #d9ded5;
-            border: 3px solid #aab5a8;
-            border-radius: 12px;
-            cursor: pointer;
-        }
+footer {
+    background-color: #d9ded5;
+    text-align: center;
+    padding: 10px;
+    margin-top: 30px;
+}
 
-        .card:hover {
-            background-color: #c4cec1;
-        }
+#card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 25px 0;
+}
 
-        .card.matched {
-            background-color: #b8c9b5;
-        }
+.card {
+    background-color: #d9ded5;
+    border: 2px solid #aab5a8;
+    border-radius: 8px;
+    height: 130px;
+    font-size: 45px;
+    cursor: pointer;
+}
 
-        button {
-            padding: 12px 25px;
-            font-size: 18px;
-            cursor: pointer;
-        }
+.card:hover {
+    background-color: #c4cec1;
+}
 
-        footer {
-            background-color: #d9ded5;
-            padding: 10px;
-            text-align: center;
-        }
-    </style>
-</head>
+.card.matched {
+    background-color: #b8c9b5;
+}
 
-<body>
+button {
+    padding: 10px 20px;
+    background-color: #657565;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
 
-    <nav>
-        <a href="../index.html">Home</a>
-        <a href="inspiration.html">About Me</a>
-        <a href="play.html">Memory Game</a>
-    </nav>
+@media (max-width: 600px) {
+    .container {
+        margin: 15px;
+    }
 
-    <div class="container">
-        <h1>Memory Card Game</h1>
-        <p>Click two cards to find matching pairs.</p>
-
-        <p>Moves: <span id="moves">0</span></p>
-
-        <div id="card-grid"></div>
-
-        <h2 id="message"></h2>
-
-        <button id="restart">Restart Game</button>
-    </div>
-
-    <footer>
-        Created by Layla
-    </footer>
-
-</body>
-</html>
+    #card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
