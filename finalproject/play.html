@@ -7,6 +7,26 @@
 <title>Ultimate Soccer Challenge</title>
 
 <style>
+  #welcomeMessage {
+    text-align: center;
+    padding: 25px 10px;
+    background: linear-gradient(135deg, #174d48, #17364c);
+    border: 2px solid #c5ff65;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px #a8ff6044;
+}
+
+#welcomeMessage h2 {
+    color: #c5ff65;
+    font-size: 25px;
+    text-shadow: 0 0 10px #a8ff60;
+}
+
+#welcomeMessage p {
+    color: white;
+    font-size: 16px;
+}
 * {
     box-sizing: border-box;
 }
@@ -508,7 +528,13 @@ footer {
 </div>
 
 <!-- TRIVIA -->
-
+<div id="welcomeMessage">
+    <h2>⚽ NOW REALLY TEST YOUR SKILLS! ⚽</h2>
+    <p>Think you know soccer? Prove it!</p>
+    <button class="main-button" onclick="startTrivia()">
+        LET'S PLAY!
+    </button>
+</div>
 <section id="quiz">
     <h2 class="section-title">SOCCER TRIVIA</h2>
     <p class="subtitle">Answer all 10 questions to unlock the penalty shootout!</p>
@@ -687,7 +713,7 @@ let currentKick = 0;
 let goals = 0;
 let saves = 0;
 let shotTaken = false;
-
+startTrivial() {
 function showQuestion() {
     answered = false;
 
@@ -950,6 +976,7 @@ function restartGame() {
     showQuestion();
 }
 
+document.getElementById("quiz").classList.add("hidden");
 showQuestion();
 </script>
 
