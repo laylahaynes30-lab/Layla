@@ -1,367 +1,398 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soccer Trivia</title>
+    <title>Soccer Trivia Challenge</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #eaf1e8;
-    color: #222;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-header {
-    background: #183c2b;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #063d28, #16834c);
+            color: #222;
+            min-height: 100vh;
+        }
 
-header h1 {
-    margin: 0;
-    font-size: 30px;
-}
+        nav {
+            background-color: #10251b;
+            padding: 18px;
+            text-align: center;
+        }
 
-nav {
-    margin-top: 15px;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 12px;
-}
+        nav a:hover {
+            color: #9cffb7;
+        }
 
-.container {
-    max-width: 750px;
-    margin: 35px auto;
-    padding: 25px;
-}
+        header {
+            text-align: center;
+            color: white;
+            padding: 25px 15px 10px;
+        }
 
-.game {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px #00000015;
-}
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
 
-h2 {
-    color: #183c2b;
-}
+        header p {
+            color: #d9ffe4;
+        }
 
-.info {
-    display: flex;
-    justify-content: space-between;
-    margin: 20px 0;
-    font-weight: bold;
-}
+        .game {
+            background: white;
+            max-width: 700px;
+            margin: 20px auto 45px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            width: 92%;
+        }
 
-.progress {
-    height: 10px;
-    background: #ddd;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    overflow: hidden;
-}
+        .scoreboard {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            background: #e9f7ed;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
 
-#progressBar {
-    height: 100%;
-    width: 0%;
-    background: #36945b;
-    transition: width 0.3s;
-}
+        .scoreboard div {
+            text-align: center;
+            flex: 1;
+        }
 
-#answers {
-    display: grid;
-    gap: 12px;
-    margin-top: 25px;
-}
+        .scoreboard strong {
+            display: block;
+            color: #08763d;
+            font-size: 23px;
+            margin-top: 5px;
+        }
 
-.answer {
-    padding: 15px;
-    background: #f0f3f0;
-    border: 2px solid #d8dfd8;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    text-align: left;
-}
+        .progress-background {
+            background: #dddddd;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0 25px;
+        }
 
-.answer:hover:not(:disabled) {
-    background: #e0eee3;
-    border-color: #36945b;
-}
+        #progress-bar {
+            background: #19a653;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
 
-.answer:disabled {
-    cursor: default;
-    opacity: 1;
-}
+        #question {
+            font-size: 23px;
+            text-align: center;
+            margin: 25px 0;
+        }
 
-.correct {
-    background: #c9edcf;
-    border-color: #36945b;
-}
+        #answers button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            border: 2px solid #dce8df;
+            border-radius: 10px;
+            background: #f5faf6;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
 
-.wrong {
-    background: #f5d1d1;
-    border-color: #c64b4b;
-}
+        #answers button:hover:not(:disabled) {
+            background: #d9f5e1;
+            border-color: #159447;
+        }
 
-button.main {
-    background: #236c42;
-    color: white;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-    margin-top: 20px;
-}
+        #answers button:disabled {
+            cursor: default;
+            opacity: 1;
+        }
 
-button.main:hover {
-    background: #174c2d;
-}
+        #answers button.correct {
+            background: #c9f5d5;
+            border-color: #168a42;
+        }
 
-#feedback {
-    margin-top: 20px;
-    font-weight: bold;
-    min-height: 24px;
-}
+        #answers button.wrong {
+            background: #ffe0e0;
+            border-color: #d94343;
+        }
 
-#result {
-    text-align: center;
-    display: none;
-}
+        #message {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 25px;
+        }
 
-#result h2 {
-    font-size: 30px;
-}
+        .main-button {
+            display: block;
+            margin: 20px auto 0;
+            padding: 14px 30px;
+            background: #08763d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-#startScreen {
-    text-align: center;
-}
+        .main-button:hover {
+            background: #04572c;
+        }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #555;
-}
+        #result {
+            text-align: center;
+        }
 
-@media (max-width: 600px) {
-    .container {
-        margin: 15px auto;
-        padding: 12px;
-    }
+        #result h2 {
+            color: #08763d;
+            font-size: 30px;
+        }
 
-    .game {
-        padding: 20px;
-    }
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
 
-    header h1 {
-        font-size: 25px;
-    }
-}
-</style>
+        @media (max-width: 500px) {
+            header h1 {
+                font-size: 29px;
+            }
+
+            .game {
+                padding: 20px;
+            }
+
+            #question {
+                font-size: 20px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
+<nav>
+    <a href="inspiration.html">Home</a>
+    <a href="inspiration.html">About</a>
+    <a href="play.html">Play</a>
+</nav>
+
 <header>
-    <h1>⚽ Soccer Trivia</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="play.html">Play</a>
-    </nav>
+    <h1>⚽ Soccer Trivia Challenge</h1>
+    <p>Think you know soccer? Prove it!</p>
 </header>
 
-<div class="container">
 <div class="game">
 
-    <div id="startScreen">
-        <h2>Welcome to Soccer Trivia!</h2>
-        <p>Think you know soccer? Test your knowledge with 10 questions!</p>
-        <p>Choose the correct answer and see how many points you can earn.</p>
-        <button class="main" onclick="startGame()">Start Game</button>
+    <div class="scoreboard">
+        <div>
+            <span>QUESTION</span>
+            <strong id="question-number">1/10</strong>
+        </div>
+
+        <div>
+            <span>YOUR SCORE</span>
+            <strong id="score">0</strong>
+        </div>
     </div>
 
-    <div id="quiz" style="display:none;">
+    <p id="progress-text">Game Progress</p>
 
-        <div class="info">
-            <span id="questionNumber">Question 1/10</span>
-            <span id="score">Score: 0</span>
-        </div>
+    <div class="progress-background">
+        <div id="progress-bar"></div>
+    </div>
 
-        <div class="progress">
-            <div id="progressBar"></div>
-        </div>
-
-        <h2 id="question">Question goes here</h2>
-
+    <div id="quiz">
+        <h2 id="question"></h2>
         <div id="answers"></div>
+        <p id="message"></p>
 
-        <p id="feedback"></p>
-
-        <button class="main" id="nextButton"
-        onclick="nextQuestion()" style="display:none;">
+        <button class="main-button" id="next" onclick="nextQuestion()" hidden>
             Next Question
         </button>
-
     </div>
 
-    <div id="result">
-        <h2>Game Complete!</h2>
-        <h3 id="finalScore"></h3>
-        <p id="message"></p>
-        <button class="main" onclick="startGame()">Play Again</button>
+    <div id="result" hidden>
+        <h2>🏆 Game Complete!</h2>
+        <h3 id="final-score"></h3>
+        <p id="final-message"></p>
+
+        <button class="main-button" onclick="restartGame()">
+            Play Again
+        </button>
     </div>
 
-</div>
 </div>
 
 <footer>
-    <p>Soccer Trivia Game | Test Your Knowledge!</p>
+    <p>Soccer Trivia Challenge | Test Your Soccer Knowledge!</p>
 </footer>
 
 <script>
+
 const questions = [
     {
-        question: "How many players does one soccer team have on the field?",
+        question: "How many players are on the field for one team?",
         answers: ["9", "10", "11", "12"],
-        correct: 2
+        correct: "11"
     },
     {
-        question: "What is the main job of a goalkeeper?",
-        answers: ["Score goals", "Stop shots", "Take throw-ins", "Be a referee"],
-        correct: 1
+        question: "What is the goalkeeper's main job?",
+        answers: ["Score goals", "Stop goals", "Take throw-ins", "Coach"],
+        correct: "Stop goals"
+    },
+    {
+        question: "What card means a player is sent off?",
+        answers: ["Yellow", "Green", "Blue", "Red"],
+        correct: "Red"
+    },
+    {
+        question: "What is it called when a player scores three goals?",
+        answers: ["Hat trick", "Triple kick", "Free kick", "Penalty"],
+        correct: "Hat trick"
+    },
+    {
+        question: "What part of the body can players usually not use?",
+        answers: ["Head", "Feet", "Hands", "Chest"],
+        correct: "Hands"
     },
     {
         question: "How long is a regular soccer game?",
         answers: ["60 minutes", "70 minutes", "80 minutes", "90 minutes"],
-        correct: 3
+        correct: "90 minutes"
     },
     {
-        question: "What is it called when a player scores three goals?",
-        answers: ["Hat trick", "Triple play", "Three-pointer", "Kickoff"],
-        correct: 0
+        question: "Who controls the game and makes the calls?",
+        answers: ["Coach", "Referee", "Captain", "Goalkeeper"],
+        correct: "Referee"
     },
     {
-        question: "What color card means a player is sent off?",
-        answers: ["Blue", "Green", "Yellow", "Red"],
-        correct: 3
+        question: "What happens when the ball goes over the sideline?",
+        answers: ["Corner kick", "Penalty", "Throw-in", "Goal kick"],
+        correct: "Throw-in"
     },
     {
-        question: "What body part can most players NOT use to touch the ball?",
-        answers: ["Head", "Feet", "Hands", "Chest"],
-        correct: 2
+        question: "Which country won the 2022 men's World Cup?",
+        answers: ["France", "Brazil", "Argentina", "Germany"],
+        correct: "Argentina"
     },
     {
-        question: "What is the name of the biggest international soccer tournament?",
-        answers: ["World Cup", "Super Bowl", "Champions League", "World Series"],
-        correct: 0
-    },
-    {
-        question: "What is it called when a player starts the game by kicking the ball?",
-        answers: ["Penalty", "Kickoff", "Corner kick", "Free kick"],
-        correct: 1
-    },
-    {
-        question: "How many halves are in a regular soccer game?",
-        answers: ["One", "Two", "Three", "Four"],
-        correct: 1
-    },
-    {
-        question: "What happens when the ball completely crosses the goal line inside the goal?",
-        answers: ["A foul", "A corner", "A goal", "A throw-in"],
-        correct: 2
+        question: "What is the biggest international soccer tournament?",
+        answers: ["World Cup", "Super Bowl", "NBA Finals", "Wimbledon"],
+        correct: "World Cup"
     }
 ];
 
 let currentQuestion = 0;
-let score = 0;
-
-function startGame() {
-    currentQuestion = 0;
-    score = 0;
-
-    document.getElementById("startScreen").style.display = "none";
-    document.getElementById("result").style.display = "none";
-    document.getElementById("quiz").style.display = "block";
-
-    showQuestion();
-}
+let points = 0;
+let answered = false;
 
 function showQuestion() {
+    answered = false;
+
     let q = questions[currentQuestion];
 
-    document.getElementById("questionNumber").textContent =
-        "Question " + (currentQuestion + 1) + "/10";
+    document.getElementById("question-number").textContent =
+        (currentQuestion + 1) + "/10";
 
-    document.getElementById("score").textContent =
-        "Score: " + score;
+    document.getElementById("score").textContent = points;
 
-    document.getElementById("progressBar").style.width =
+    document.getElementById("progress-text").textContent =
+        "Game Progress";
+
+    document.getElementById("progress-bar").style.width =
         (currentQuestion / questions.length * 100) + "%";
 
     document.getElementById("question").textContent = q.question;
 
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("nextButton").style.display = "none";
+    document.getElementById("message").textContent = "";
 
-    let answers = document.getElementById("answers");
-    answers.innerHTML = "";
+    document.getElementById("next").hidden = true;
 
-    q.answers.forEach(function(answer, index) {
+    document.getElementById("next").textContent = "Next Question";
+
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach(function(answer) {
         let button = document.createElement("button");
 
         button.textContent = answer;
-        button.className = "answer";
 
         button.onclick = function() {
-            checkAnswer(index, button);
+            checkAnswer(answer, button);
         };
 
-        answers.appendChild(button);
+        answersDiv.appendChild(button);
     });
 }
 
-function checkAnswer(selected, button) {
+function checkAnswer(answer, button) {
+    if (answered) {
+        return;
+    }
+
+    answered = true;
+
     let q = questions[currentQuestion];
-    let buttons = document.querySelectorAll(".answer");
+    let buttons = document.querySelectorAll("#answers button");
 
     buttons.forEach(function(b) {
         b.disabled = true;
+
+        if (b.textContent === q.correct) {
+            b.classList.add("correct");
+        }
     });
 
-    if (selected === q.correct) {
-        score++;
-        button.classList.add("correct");
-        document.getElementById("feedback").textContent =
-            "Correct! Great job! ✓";
-        document.getElementById("feedback").style.color = "#238044";
+    if (answer === q.correct) {
+        points++;
+
+        document.getElementById("message").textContent =
+            "✓ Correct! Great job!";
+
+        document.getElementById("message").style.color = "#08763d";
     } else {
         button.classList.add("wrong");
-        buttons[q.correct].classList.add("correct");
-        document.getElementById("feedback").textContent =
-            "Not quite! The correct answer is " + q.answers[q.correct] + ".";
-        document.getElementById("feedback").style.color = "#b33b3b";
+
+        document.getElementById("message").textContent =
+            "Not quite! The correct answer is " + q.correct + ".";
+
+        document.getElementById("message").style.color = "#c62828";
     }
 
-    document.getElementById("score").textContent =
-        "Score: " + score;
+    document.getElementById("score").textContent = points;
 
-    document.getElementById("progressBar").style.width =
-        ((currentQuestion + 1) / questions.length * 100) + "%";
+    document.getElementById("next").hidden = false;
 
-    document.getElementById("nextButton").style.display = "inline-block";
+    if (currentQuestion === questions.length - 1) {
+        document.getElementById("next").textContent = "See Results";
+    }
 }
 
 function nextQuestion() {
@@ -370,31 +401,52 @@ function nextQuestion() {
     if (currentQuestion < questions.length) {
         showQuestion();
     } else {
-        endGame();
+        showResults();
     }
 }
 
-function endGame() {
-    document.getElementById("quiz").style.display = "none";
-    document.getElementById("result").style.display = "block";
+function showResults() {
+    document.getElementById("quiz").hidden = true;
 
-    document.getElementById("finalScore").textContent =
-        "You scored " + score + " out of 10!";
+    document.getElementById("result").hidden = false;
 
-    let message = "";
+    document.getElementById("progress-bar").style.width = "100%";
 
-    if (score === 10) {
-        message = "Perfect score! You really know soccer!";
-    } else if (score >= 7) {
-        message = "Great job! You know a lot about soccer!";
-    } else if (score >= 4) {
-        message = "Nice try! Keep practicing!";
+    document.getElementById("progress-text").textContent =
+        "Game Complete!";
+
+    document.getElementById("question-number").textContent = "10/10";
+
+    document.getElementById("final-score").textContent =
+        "You scored " + points + " out of 10!";
+
+    let finalMessage = "";
+
+    if (points === 10) {
+        finalMessage = "Perfect score! You are a soccer expert!";
+    } else if (points >= 7) {
+        finalMessage = "Great job! You know a lot about soccer!";
+    } else if (points >= 4) {
+        finalMessage = "Nice try! Keep practicing!";
     } else {
-        message = "Keep learning and try again!";
+        finalMessage = "Good effort! Try again and beat your score!";
     }
 
-    document.getElementById("message").textContent = message;
+    document.getElementById("final-message").textContent = finalMessage;
 }
+
+function restartGame() {
+    currentQuestion = 0;
+    points = 0;
+
+    document.getElementById("quiz").hidden = false;
+    document.getElementById("result").hidden = true;
+
+    showQuestion();
+}
+
+showQuestion();
+
 </script>
 
 </body>
