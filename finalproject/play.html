@@ -7,977 +7,702 @@
 <title>Ultimate Soccer Challenge</title>
 
 <style>
-  #welcomeMessage {
-    text-align: center;
-    padding: 25px 10px;
-    background: linear-gradient(135deg, #174d48, #17364c);
-    border: 2px solid #c5ff65;
-    border-radius: 16px;
-    margin-bottom: 20px;
-    box-shadow: 0 0 20px #a8ff6044;
-}
-
-#welcomeMessage h2 {
-    color: #c5ff65;
-    font-size: 25px;
-    text-shadow: 0 0 10px #a8ff60;
-}
-
-#welcomeMessage p {
-    color: white;
-    font-size: 16px;
-}
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     color: white;
-    background:
-        radial-gradient(ellipse at top, #245b68 0%, transparent 55%),
-        linear-gradient(145deg, #061522, #102d3b 55%, #061522);
-    min-height: 100vh;
-    padding: 18px;
-}
-
-header {
+    background: linear-gradient(#07182b, #102e35);
     text-align: center;
-    padding: 12px;
 }
 
-header .ball {
-    font-size: 48px;
-    animation: float 2s infinite ease-in-out;
+h1 {
+    color: #aaff45;
+    font-size: clamp(25px, 5vw, 42px);
+    margin: 15px 5px 5px;
 }
 
-@keyframes float {
-    50% { transform: translateY(-7px) rotate(12deg); }
-}
+h2 { color: #c3ff75; }
 
-header h1 {
-    color: #c5ff65;
-    font-size: clamp(28px, 6vw, 46px);
-    margin: 5px;
-    text-shadow: 0 0 18px #7bdb53;
-    letter-spacing: 2px;
-}
-
-header p {
-    color: #c6e2df;
-    margin-top: 8px;
-}
-
-.game {
+.panel {
+    width: 94%;
     max-width: 850px;
-    margin: 15px auto;
-    background: rgba(9, 32, 45, .96);
-    border: 2px solid #5bd18a;
-    border-radius: 22px;
+    margin: 18px auto;
     padding: 22px;
-    box-shadow: 0 15px 45px #0009, 0 0 20px #31c87933;
+    background: #102438;
+    border: 2px solid #42617c;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #0008;
 }
 
-.top-label {
-    text-align: center;
-    color: #c5ff65;
+button {
+    background: #aaff45;
+    color: #102438;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    margin: 6px;
+    font-size: 16px;
     font-weight: bold;
-    letter-spacing: 3px;
-    font-size: 12px;
-    margin-bottom: 18px;
+    cursor: pointer;
 }
 
-.scoreboard {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 18px;
-}
-
-.score-box {
-    background: linear-gradient(145deg, #20505c, #153b4b);
-    border: 1px solid #4c9f83;
-    border-radius: 13px;
-    text-align: center;
-    padding: 13px 5px;
-}
-
-.score-box span {
-    display: block;
-    color: #b8ed9b;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 7px;
-}
-
-.score-box strong {
-    font-size: 24px;
-}
-
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    color: #c3dfd8;
-    font-size: 13px;
-    margin-bottom: 7px;
-}
-
-.progress-background {
-    height: 12px;
-    background: #34515b;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 24px;
-}
-
-#progress {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #37d67c, #d1ff69);
-    border-radius: 20px;
-    transition: width .4s;
-}
-
-.section-title {
-    color: #c5ff65;
-    text-align: center;
-    font-size: 25px;
-    margin: 8px 0;
-}
-
-.subtitle {
-    color: #a9c9ca;
-    text-align: center;
-    font-size: 14px;
-    margin-bottom: 22px;
-}
-
-.question-number {
-    color: #a8ff60;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-#question {
-    font-size: 24px;
-    line-height: 1.4;
-    margin: 12px 0 22px;
-}
-
-.answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
+button:hover { background: #d0ff91; }
 
 .answer {
-    padding: 17px 12px;
-    background: linear-gradient(145deg, #205a6a, #174454);
-    border: 2px solid #398c83;
+    display: inline-block;
+    width: min(44%, 300px);
+    background: #203b52;
     color: white;
-    font-size: 16px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: .2s;
+    border: 2px solid #8ba9c5;
 }
 
-.answer:hover:not(:disabled) {
-    background: #267d70;
-    border-color: #c5ff65;
-    transform: translateY(-3px);
-}
+.answer:hover { background: #315b70; }
 
-.answer:disabled {
-    cursor: default;
-    opacity: 1;
-}
+.hidden { display: none !important; }
 
-.correct {
-    background: #21834d !important;
-    border-color: #b6ff70 !important;
-}
-
-.wrong {
-    background: #a83e4b !important;
-    border-color: #ff8990 !important;
+#question {
+    font-size: 22px;
+    margin: 25px 0;
 }
 
 #feedback {
-    min-height: 30px;
-    text-align: center;
+    min-height: 25px;
+    color: #c3ff75;
     font-weight: bold;
-    margin-top: 18px;
 }
 
-.main-button {
-    display: block;
-    margin: 20px auto 0;
-    border: none;
-    border-radius: 30px;
-    padding: 14px 30px;
-    background: linear-gradient(90deg, #a6f75c, #d7ff79);
-    color: #102b34;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 18px #9df05b33;
-    transition: .2s;
+#gamePanel {
+    max-width: 1100px;
+    padding: 12px;
+    border: 3px solid #aaff45;
 }
 
-.main-button:hover {
-    transform: scale(1.04);
-    background: white;
-}
-
-.main-button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.hidden {
-    display: none !important;
-}
-
-/* TRIVIA RESULTS */
-
-.result-card {
-    text-align: center;
-    padding: 20px 5px;
-}
-
-.trophy {
-    font-size: 65px;
-}
-
-.result-card h2 {
-    color: #c5ff65;
-    font-size: 30px;
-}
-
-.big-score {
-    color: #c5ff65;
-    font-size: 48px;
-    font-weight: bold;
-    margin: 12px;
-}
-
-/* PENALTY SHOOTOUT */
-
-.penalty-header {
-    text-align: center;
-}
-
-.penalty-header h2 {
-    color: #c5ff65;
-    font-size: 29px;
-}
-
-.kick-scoreboard {
+.scoreboard {
     display: flex;
     justify-content: space-around;
-    gap: 10px;
-    background: #183e4d;
-    border: 1px solid #4c9f83;
-    border-radius: 13px;
-    padding: 14px;
-    margin: 18px 0;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 21px;
+    font-weight: bold;
+    padding: 12px;
 }
 
-.kick-scoreboard div {
-    text-align: center;
-}
-
-.kick-scoreboard span {
+canvas {
+    width: 100%;
     display: block;
-    font-size: 12px;
-    color: #b8ed9b;
-    margin-bottom: 5px;
-}
-
-.kick-scoreboard strong {
-    font-size: 24px;
-}
-
-.stadium {
-    position: relative;
-    overflow: hidden;
-    background: repeating-linear-gradient(
-        90deg,
-        #197143 0px,
-        #197143 65px,
-        #21834e 65px,
-        #21834e 130px
-    );
-    border: 3px solid white;
     border-radius: 12px;
-    height: 290px;
-    margin: 20px 0;
+    background: #258b3b;
+    touch-action: none;
 }
 
-.stadium:before {
-    content: "";
-    position: absolute;
-    width: 85%;
-    height: 78%;
-    border: 2px solid #ffffff88;
-    border-radius: 50%;
-    top: 11%;
-    left: 7.5%;
+#instructions {
+    color: #d8e9f3;
+    margin: 12px 4px;
 }
 
-.goal {
-    position: absolute;
-    top: 9px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 66%;
-    height: 112px;
-    border: 5px solid white;
-    border-bottom: 0;
-    background:
-        repeating-linear-gradient(90deg, transparent 0 18px, #ffffff45 19px 20px),
-        repeating-linear-gradient(0deg, transparent 0 18px, #ffffff45 19px 20px);
-    background-color: #dce8e8;
-}
-
-.keeper {
-    position: absolute;
-    top: 55px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 48px;
-    transition: .35s;
-    z-index: 2;
-}
-
-.keeper.left {
-    left: 23%;
-}
-
-.keeper.center {
-    left: 50%;
-}
-
-.keeper.right {
-    left: 77%;
-}
-
-.ball-shot {
-    position: absolute;
-    bottom: 27px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 38px;
-    z-index: 3;
-    transition: .5s;
-}
-
-.ball-shot.left {
-    left: 25%;
-    top: 70px;
-    bottom: auto;
-}
-
-.ball-shot.center {
-    left: 50%;
-    top: 70px;
-    bottom: auto;
-}
-
-.ball-shot.right {
-    left: 75%;
-    top: 70px;
-    bottom: auto;
-}
-
-.stadium-message {
-    position: absolute;
-    bottom: 10px;
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    text-shadow: 0 2px 4px black;
-    z-index: 4;
-}
-
-.direction-title {
-    text-align: center;
-    color: #c5ff65;
-    font-weight: bold;
-    margin: 18px 0 12px;
-}
-
-.directions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.direction {
-    background: #205a6a;
-    color: white;
-    border: 2px solid #55b48a;
-    border-radius: 12px;
-    padding: 15px 5px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.direction:hover:not(:disabled) {
-    background: #287e67;
-    border-color: #c5ff65;
-    transform: translateY(-3px);
-}
-
-.direction:disabled {
-    opacity: .45;
-    cursor: default;
-}
-
-#shotFeedback {
-    min-height: 32px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 18px;
-    margin: 15px 0;
-}
-
-.kick-dots {
+.controls {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin: 17px 0;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
 }
 
-.kick-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid #a8ff60;
-    background: transparent;
+.controls button {
+    min-width: 58px;
+    min-height: 52px;
+    font-size: 22px;
+    touch-action: none;
 }
 
-.kick-dot.goal-dot {
-    background: #a8ff60;
+#kickButton {
+    background: #ffca42;
+    min-width: 120px;
+    font-size: 17px;
 }
 
-.kick-dot.save-dot {
-    background: #e65c65;
-    border-color: #e65c65;
+#gameMessage {
+    color: #c3ff75;
+    font-weight: bold;
+    min-height: 24px;
 }
 
-footer {
-    text-align: center;
-    color: #9bbdb9;
-    font-size: 12px;
-    margin: 24px 0 10px;
-}
-
-@media(max-width: 520px) {
-    body { padding: 9px; }
-    .game { padding: 15px; }
-    .answers { grid-template-columns: 1fr; }
-    #question { font-size: 21px; }
-    .stadium { height: 250px; }
-    .score-box strong { font-size: 20px; }
+@media (max-width: 500px) {
+    .answer { width: 90%; }
+    .scoreboard { font-size: 17px; }
+    .panel { padding: 14px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="ball">⚽</div>
-    <h1>ULTIMATE SOCCER CHALLENGE</h1>
-    <p>Prove your skills. Answer the questions. Win the shootout.</p>
-</header>
+<h1>⚽ ULTIMATE SOCCER CHALLENGE ⚽</h1>
 
-<main class="game">
-
-<div class="top-label">★ THE CHAMPIONSHIP ★</div>
-
-<div class="scoreboard">
-    <div class="score-box">
-        <span>TRIVIA SCORE</span>
-        <strong id="score">0</strong>
-    </div>
-    <div class="score-box">
-        <span>ROUND</span>
-        <strong id="round">1 / 10</strong>
-    </div>
-    <div class="score-box">
-        <span>GAME STAGE</span>
-        <strong id="stage">1</strong>
-    </div>
-</div>
-
-<div class="progress-info">
-    <span id="progressLabel">Trivia progress</span>
-    <span id="progressNumber">0%</span>
-</div>
-
-<div class="progress-background">
-    <div id="progress"></div>
-</div>
+<!-- WELCOME SCREEN -->
+<section class="panel" id="welcome">
+    <h2>NOW REALLY TEST YOUR SKILLS!</h2>
+    <p>First, prove your soccer knowledge. Then take the field!</p>
+    <button onclick="startTrivia()">LET'S PLAY!</button>
+</section>
 
 <!-- TRIVIA -->
-<div id="welcomeMessage">
-    <h2>⚽ NOW REALLY TEST YOUR SKILLS! ⚽</h2>
-    <p>Think you know soccer? Prove it!</p>
-    <button class="main-button" onclick="startTrivia()">
-        LET'S PLAY!
-    </button>
-</div>
-<section id="quiz">
-    <h2 class="section-title">SOCCER TRIVIA</h2>
-    <p class="subtitle">Answer all 10 questions to unlock the penalty shootout!</p>
-
-    <div class="question-number" id="questionNumber">QUESTION 1</div>
-    <h2 id="question">Loading...</h2>
-
-    <div class="answers" id="answers"></div>
-
-    <div id="feedback"></div>
-
-    <button class="main-button" id="nextButton" disabled onclick="nextQuestion()">
-        NEXT QUESTION →
-    </button>
+<section class="panel hidden" id="quiz">
+    <h2>SOCCER TRIVIA</h2>
+    <p id="questionNumber"></p>
+    <div id="question"></div>
+    <div id="answers"></div>
+    <p id="feedback"></p>
+    <button id="nextButton" class="hidden" onclick="nextQuestion()">NEXT QUESTION</button>
 </section>
 
-<!-- TRIVIA FINISHED -->
+<!-- GAME -->
+<section class="panel hidden" id="gamePanel">
+    <h2>⚽ PENALTY SHOOTOUT ⚽</h2>
 
-<section id="triviaResult" class="result-card hidden">
-    <div class="trophy">🏆</div>
-    <h2>TRIVIA COMPLETE!</h2>
-    <p>You finished all 10 questions.</p>
-    <div class="big-score" id="triviaFinalScore">0 / 10</div>
-    <p id="triviaMessage"></p>
-    <p style="color:#c5ff65">NEXT UP: THE PENALTY SHOOTOUT!</p>
-    <button class="main-button" onclick="startShootout()">
-        START PENALTY SHOOTOUT ⚽
-    </button>
+    <div class="scoreboard">
+        <span>Goals: <span id="goals">0</span></span>
+        <span>Time: <span id="time">30</span></span>
+        <span>Misses: <span id="misses">0</span></span>
+    </div>
+
+    <canvas id="field" width="900" height="520"></canvas>
+
+    <p id="instructions">
+        Move with the arrows or WASD. Get close to the ball and kick!
+    </p>
+
+    <div class="controls">
+        <button id="up">⬆️</button>
+    </div>
+    <div class="controls">
+        <button id="left">⬅️</button>
+        <button id="down">⬇️</button>
+        <button id="right">➡️</button>
+        <button id="kickButton">⚽ KICK!</button>
+    </div>
+
+    <p id="gameMessage">Get ready to score!</p>
 </section>
 
-<!-- PENALTY SHOOTOUT -->
-
-<section id="shootout" class="hidden">
-
-    <div class="penalty-header">
-        <h2>⚽ PENALTY SHOOTOUT</h2>
-        <p class="subtitle">Five kicks. Choose your direction. Try to score!</p>
-    </div>
-
-    <div class="kick-scoreboard">
-        <div>
-            <span>YOUR GOALS</span>
-            <strong id="goals">0</strong>
-        </div>
-        <div>
-            <span>KICK NUMBER</span>
-            <strong id="kickNumber">1 / 5</strong>
-        </div>
-        <div>
-            <span>GOALKEEPER SAVES</span>
-            <strong id="saves">0</strong>
-        </div>
-    </div>
-
-    <div class="kick-dots" id="kickDots">
-        <div class="kick-dot"></div>
-        <div class="kick-dot"></div>
-        <div class="kick-dot"></div>
-        <div class="kick-dot"></div>
-        <div class="kick-dot"></div>
-    </div>
-
-    <div class="stadium">
-        <div class="goal"></div>
-        <div class="keeper center" id="keeper">🧤</div>
-        <div class="ball-shot" id="shotBall">⚽</div>
-        <div class="stadium-message" id="stadiumMessage">
-            PICK WHERE TO SHOOT!
-        </div>
-    </div>
-
-    <div class="direction-title">WHERE WILL YOU SHOOT?</div>
-
-    <div class="directions">
-        <button class="direction" onclick="takeShot('left')">⬅ LEFT</button>
-        <button class="direction" onclick="takeShot('center')">⬆ CENTER</button>
-        <button class="direction" onclick="takeShot('right')">RIGHT ➡</button>
-    </div>
-
-    <div id="shotFeedback">Choose a direction to take your shot!</div>
-
-    <button class="main-button hidden" id="nextKick" onclick="nextShot()">
-        NEXT KICK →
-    </button>
+<!-- FINAL SCREEN -->
+<section class="panel hidden" id="finalScreen">
+    <h2>FULL TIME! 🏆</h2>
+    <h1 id="finalGoals"></h1>
+    <p id="finalMessage"></p>
+    <button onclick="restartAll()">PLAY AGAIN</button>
 </section>
-
-<!-- FINAL RESULTS -->
-
-<section id="finalResult" class="result-card hidden">
-    <div class="trophy">🏆</div>
-    <h2>FULL TIME!</h2>
-    <p>You completed the Ultimate Soccer Challenge!</p>
-
-    <div class="score-box">
-        <span>TRIVIA SCORE</span>
-        <strong id="finalTrivia">0 / 10</strong>
-    </div>
-
-    <div class="score-box" style="margin-top:12px">
-        <span>PENALTY GOALS</span>
-        <strong id="finalGoals">0 / 5</strong>
-    </div>
-
-    <h2 id="finalMessage"></h2>
-
-    <button class="main-button" onclick="restartGame()">
-        PLAY AGAIN ↻
-    </button>
-</section>
-
-</main>
-
-<footer>
-    ULTIMATE SOCCER CHALLENGE • PLAY FAIR • HAVE FUN
-</footer>
 
 <script>
+// SOCCER TRIVIA
 const questions = [
     {
-        question: "How many players does one team have on the field?",
-        answers: ["9", "10", "11", "12"],
-        correct: 2
-    },
-    {
-        question: "What is the main job of a goalkeeper?",
-        answers: ["Score goals", "Stop shots", "Take throw-ins", "Be the referee"],
-        correct: 1
-    },
-    {
-        question: "How long is a regular soccer match?",
-        answers: ["60 minutes", "70 minutes", "80 minutes", "90 minutes"],
-        correct: 3
-    },
-    {
-        question: "What is it called when a player scores three goals?",
-        answers: ["Hat trick", "Triple kick", "Three-pointer", "Goal rush"],
+        q: "Which country has won the most men's FIFA World Cup titles?",
+        a: ["Brazil", "Germany", "Argentina", "France"],
         correct: 0
     },
     {
-        question: "Which country won the 2022 Men's World Cup?",
-        answers: ["France", "Brazil", "Argentina", "Germany"],
+        q: "How many players from one team are on the field?",
+        a: ["9", "10", "11", "12"],
         correct: 2
     },
     {
-        question: "What color card means a player is sent off?",
-        answers: ["Blue", "Red", "Green", "White"],
+        q: "What is the person who protects the goal called?",
+        a: ["Striker", "Goalkeeper", "Referee", "Captain"],
         correct: 1
     },
     {
-        question: "What is soccer's biggest international tournament?",
-        answers: ["World Cup", "Super Bowl", "Grand Slam", "Champions Race"],
-        correct: 0
-    },
-    {
-        question: "What part of the body can outfield players not use?",
-        answers: ["Head", "Chest", "Feet", "Hands"],
+        q: "What color card means a player is sent off?",
+        a: ["Blue", "Green", "Yellow", "Red"],
         correct: 3
     },
     {
-        question: "What is awarded for a foul inside the penalty area?",
-        answers: ["Corner kick", "Penalty kick", "Throw-in", "Goal kick"],
+        q: "What is it called when a player scores three goals in a game?",
+        a: ["Hat-trick", "Free kick", "Corner", "Penalty"],
+        correct: 0
+    },
+    {
+        q: "How long is a regular soccer match, not including added time?",
+        a: ["60 minutes", "70 minutes", "90 minutes", "100 minutes"],
+        correct: 2
+    },
+    {
+        q: "What shape is a soccer ball made from?",
+        a: ["Cube", "Sphere", "Triangle", "Square"],
         correct: 1
     },
     {
-        question: "What shape is a soccer ball?",
-        answers: ["Cube", "Triangle", "Sphere", "Square"],
+        q: "What is the area called where the goalkeeper can use their hands?",
+        a: ["Center circle", "Penalty area", "Corner area", "Halfway line"],
+        correct: 1
+    },
+    {
+        q: "Which part of the body cannot normally touch the ball for an outfield player?",
+        a: ["Head", "Foot", "Hand or arm", "Chest"],
         correct: 2
+    },
+    {
+        q: "What do players try to score the ball into?",
+        a: ["A basket", "A goal", "A net on the sideline", "A corner flag"],
+        correct: 1
     }
 ];
 
-let currentQuestion = 0;
-let score = 0;
-let answered = false;
+let questionIndex = 0;
 
-let currentKick = 0;
-let goals = 0;
-let saves = 0;
-let shotTaken = false;
-startTrivial() {
-function showQuestion() {
-    answered = false;
-
-    const q = questions[currentQuestion];
-
-    document.getElementById("questionNumber").textContent =
-        "QUESTION " + (currentQuestion + 1);
-
-    document.getElementById("round").textContent =
-        (currentQuestion + 1) + " / 10";
-
-    document.getElementById("question").textContent = q.question;
-    document.getElementById("score").textContent = score;
-
-    updateProgress(currentQuestion / 10 * 100, "Trivia progress");
-
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("nextButton").disabled = true;
-
-    const area = document.getElementById("answers");
-    area.innerHTML = "";
-
-    q.answers.forEach(function(answer, index) {
-        const button = document.createElement("button");
-        button.textContent = answer;
-        button.className = "answer";
-
-        button.onclick = function() {
-            checkAnswer(index, button);
-        };
-
-        area.appendChild(button);
-    });
-}
-
-function checkAnswer(choice, button) {
-    if (answered) return;
-
-    answered = true;
-
-    const correct = questions[currentQuestion].correct;
-    const buttons = document.querySelectorAll(".answer");
-
-    buttons.forEach(function(b) {
-        b.disabled = true;
-    });
-
-    if (choice === correct) {
-        score++;
-        button.classList.add("correct");
-
-        document.getElementById("feedback").textContent =
-            "⚽ GOAL! That's correct!";
-
-        document.getElementById("feedback").style.color = "#baff70";
-    } else {
-        button.classList.add("wrong");
-        buttons[correct].classList.add("correct");
-
-        document.getElementById("feedback").textContent =
-            "Not quite! Correct answer: " +
-            questions[currentQuestion].answers[correct];
-
-        document.getElementById("feedback").style.color = "#ff9999";
-    }
-
-    document.getElementById("score").textContent = score;
-    document.getElementById("nextButton").disabled = false;
-}
-
-function nextQuestion() {
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-        showQuestion();
-    } else {
-        finishTrivia();
-    }
-}
-
-function finishTrivia() {
-    document.getElementById("quiz").classList.add("hidden");
-    document.getElementById("triviaResult").classList.remove("hidden");
-
-    document.getElementById("triviaFinalScore").textContent =
-        score + " / 10";
-
-    let message = "";
-
-    if (score === 10) {
-        message = "PERFECT SCORE! You are a soccer superstar!";
-    } else if (score >= 7) {
-        message = "Amazing work! You know your soccer!";
-    } else if (score >= 4) {
-        message = "Nice job! Now let's see how you do in the shootout.";
-    } else {
-        message = "Good effort! Time to try your luck on the field.";
-    }
-
-    document.getElementById("triviaMessage").textContent = message;
-    updateProgress(100, "Trivia complete");
-}
-
-function startShootout() {
-    document.getElementById("triviaResult").classList.add("hidden");
-    document.getElementById("shootout").classList.remove("hidden");
-
-    document.getElementById("stage").textContent = "2";
-
-    currentKick = 0;
-    goals = 0;
-    saves = 0;
-
-    updateKickDisplay();
-    resetShot();
-}
-
-function updateKickDisplay() {
-    document.getElementById("goals").textContent = goals;
-    document.getElementById("saves").textContent = saves;
-    document.getElementById("kickNumber").textContent =
-        Math.min(currentKick + 1, 5) + " / 5";
-
-    const dots = document.querySelectorAll(".kick-dot");
-
-    dots.forEach(function(dot, index) {
-        dot.className = "kick-dot";
-
-        if (index < currentKick) {
-            dot.classList.add(
-                index < goals + saves ? "goal-dot" : "save-dot"
-            );
-        }
-    });
-}
-
-function resetShot() {
-    shotTaken = false;
-
-    document.getElementById("keeper").className = "keeper center";
-    document.getElementById("shotBall").className = "ball-shot";
-    document.getElementById("stadiumMessage").textContent =
-        "PICK WHERE TO SHOOT!";
-
-    document.getElementById("shotFeedback").textContent =
-        "Choose left, center, or right!";
-
-    document.getElementById("nextKick").classList.add("hidden");
-
-    document.querySelectorAll(".direction").forEach(function(button) {
-        button.disabled = false;
-    });
-
-    updateKickDisplay();
-}
-
-function takeShot(direction) {
-    if (shotTaken) return;
-
-    shotTaken = true;
-
-    const directions = ["left", "center", "right"];
-    const keeperChoice =
-        directions[Math.floor(Math.random() * directions.length)];
-
-    const keeper = document.getElementById("keeper");
-    const ball = document.getElementById("shotBall");
-
-    keeper.className = "keeper " + keeperChoice;
-    ball.className = "ball-shot " + direction;
-
-    document.querySelectorAll(".direction").forEach(function(button) {
-        button.disabled = true;
-    });
-
-    if (direction === keeperChoice) {
-        saves++;
-
-        document.getElementById("stadiumMessage").textContent =
-            "🧤 SAVED!";
-
-        document.getElementById("shotFeedback").textContent =
-            "The goalkeeper guessed your direction!";
-        document.getElementById("shotFeedback").style.color = "#ff9999";
-    } else {
-        goals++;
-
-        document.getElementById("stadiumMessage").textContent =
-            "⚽ GOOOOAL!";
-
-        document.getElementById("shotFeedback").textContent =
-            "YOU SCORED! Great shot!";
-        document.getElementById("shotFeedback").style.color = "#baff70";
-    }
-
-    currentKick++;
-    updateKickDisplay();
-
-    document.getElementById("nextKick").textContent =
-        currentKick === 5 ? "SEE FINAL RESULTS 🏆" : "NEXT KICK →";
-
-    document.getElementById("nextKick").classList.remove("hidden");
-}
-
-function nextShot() {
-    if (currentKick >= 5) {
-        finishGame();
-    } else {
-        resetShot();
-    }
-}
-
-function finishGame() {
-    document.getElementById("shootout").classList.add("hidden");
-    document.getElementById("finalResult").classList.remove("hidden");
-
-    document.getElementById("finalTrivia").textContent =
-        score + " / 10";
-
-    document.getElementById("finalGoals").textContent =
-        goals + " / 5";
-
-    let message = "";
-
-    if (goals === 5) {
-        message = "PERFECT SHOOTOUT! 🏆";
-    } else if (goals >= 3) {
-        message = "CHAMPION PERFORMANCE! 🌟";
-    } else if (goals >= 1) {
-        message = "GOOD GAME! KEEP PRACTICING! ⚽";
-    } else {
-        message = "THE GOALKEEPER WON THIS ROUND. TRY AGAIN!";
-    }
-
-    document.getElementById("finalMessage").textContent = message;
-    document.getElementById("stage").textContent = "FINAL";
-}
-
-function updateProgress(value, label) {
-    document.getElementById("progress").style.width = value + "%";
-    document.getElementById("progressNumber").textContent =
-        Math.round(value) + "%";
-    document.getElementById("progressLabel").textContent = label;
-}
-
-function restartGame() {
-    currentQuestion = 0;
-    score = 0;
-    currentKick = 0;
-    goals = 0;
-    saves = 0;
-
-    document.getElementById("finalResult").classList.add("hidden");
-    document.getElementById("triviaResult").classList.add("hidden");
-    document.getElementById("shootout").classList.add("hidden");
+function startTrivia() {
+    document.getElementById("welcome").classList.add("hidden");
     document.getElementById("quiz").classList.remove("hidden");
-
-    document.getElementById("stage").textContent = "1";
-
     showQuestion();
 }
 
-document.getElementById("quiz").classList.add("hidden");
-showQuestion();
+function showQuestion() {
+    const q = questions[questionIndex];
+
+    document.getElementById("questionNumber").textContent =
+        "Question " + (questionIndex + 1) + " of " + questions.length;
+
+    document.getElementById("question").textContent = q.q;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("nextButton").classList.add("hidden");
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.a.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.className = "answer";
+        button.onclick = () => checkAnswer(index);
+        answers.appendChild(button);
+    });
+}
+
+function checkAnswer(index) {
+    const correct = questions[questionIndex].correct;
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === correct) {
+        document.getElementById("feedback").textContent = "Correct! ⚽";
+    } else {
+        document.getElementById("feedback").textContent =
+            "Not quite! The correct answer is " + questions[questionIndex].a[correct] + ".";
+    }
+
+    document.getElementById("nextButton").classList.remove("hidden");
+}
+
+function nextQuestion() {
+    questionIndex++;
+
+    if (questionIndex < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("quiz").classList.add("hidden");
+        startGame();
+    }
+}
+
+// SOCCER GAME
+const canvas = document.getElementById("field");
+const ctx = canvas.getContext("2d");
+
+let player, ball, keeper;
+let goals = 0;
+let misses = 0;
+let seconds = 30;
+let gameRunning = false;
+let timer;
+let animation;
+let shotMoving = false;
+let shotResultTimer = 0;
+
+const keys = {};
+
+function startGame() {
+    document.getElementById("gamePanel").classList.remove("hidden");
+
+    goals = 0;
+    misses = 0;
+    seconds = 30;
+    gameRunning = true;
+
+    player = { x: 450, y: 405, speed: 4 };
+    ball = { x: 450, y: 365, vx: 0, vy: 0, r: 12 };
+    keeper = { x: 450, y: 125, target: 450 };
+
+    shotMoving = false;
+    shotResultTimer = 0;
+
+    updateScoreboard();
+    document.getElementById("gameMessage").textContent = "Get close to the ball and take your shot!";
+
+    clearInterval(timer);
+    cancelAnimationFrame(animation);
+
+    timer = setInterval(() => {
+        if (!gameRunning) return;
+        seconds--;
+        updateScoreboard();
+
+        if (seconds <= 0) {
+            endGame();
+        }
+    }, 1000);
+
+    drawGame();
+}
+
+function updateScoreboard() {
+    document.getElementById("goals").textContent = goals;
+    document.getElementById("misses").textContent = misses;
+    document.getElementById("time").textContent = seconds;
+}
+
+function drawField() {
+    ctx.fillStyle = "#238b3a";
+    ctx.fillRect(0, 0, 900, 520);
+
+    for (let i = 0; i < 9; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#258d3c" : "#207f35";
+        ctx.fillRect(i * 100, 0, 100, 520);
+    }
+
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 4;
+
+    ctx.strokeRect(25, 20, 850, 480);
+    ctx.beginPath();
+    ctx.moveTo(25, 260);
+    ctx.lineTo(875, 260);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(450, 260, 65, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Penalty box
+    ctx.strokeRect(250, 20, 400, 150);
+    ctx.strokeRect(350, 20, 200, 80);
+
+    // Goal
+    ctx.fillStyle = "#dce7ef";
+    ctx.fillRect(315, 15, 270, 13);
+
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 5;
+    ctx.strokeRect(315, 15, 270, 90);
+
+    // Goal net
+    ctx.strokeStyle = "#d7e6ec";
+    ctx.lineWidth = 1;
+
+    for (let x = 325; x < 585; x += 18) {
+        ctx.beginPath();
+        ctx.moveTo(x, 18);
+        ctx.lineTo(x, 103);
+        ctx.stroke();
+    }
+
+    for (let y = 30; y < 105; y += 15) {
+        ctx.beginPath();
+        ctx.moveTo(315, y);
+        ctx.lineTo(585, y);
+        ctx.stroke();
+    }
+}
+
+function drawKeeper() {
+    ctx.save();
+    ctx.translate(keeper.x, 125);
+
+    // Legs
+    ctx.strokeStyle = "#102d65";
+    ctx.lineWidth = 15;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(-10, 28);
+    ctx.lineTo(-18, 55);
+    ctx.moveTo(10, 28);
+    ctx.lineTo(18, 55);
+    ctx.stroke();
+
+    // Body
+    ctx.fillStyle = "#12a75b";
+    ctx.fillRect(-20, -5, 40, 42);
+
+    // Head
+    ctx.fillStyle = "#d99b72";
+    ctx.beginPath();
+    ctx.arc(0, -20, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hair
+    ctx.fillStyle = "#34251e";
+    ctx.beginPath();
+    ctx.arc(0, -25, 15, Math.PI, 0);
+    ctx.fill();
+
+    // Arms
+    ctx.strokeStyle = "#d99b72";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(-18, 5);
+    ctx.lineTo(-43, 20);
+    ctx.moveTo(18, 5);
+    ctx.lineTo(43, 20);
+    ctx.stroke();
+
+    // Gloves
+    ctx.fillStyle = "#eaffff";
+    ctx.beginPath();
+    ctx.arc(-45, 20, 9, 0, Math.PI * 2);
+    ctx.arc(45, 20, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function drawPlayer() {
+    ctx.save();
+    ctx.translate(player.x, player.y);
+
+    // Shadow
+    ctx.fillStyle = "#123b1d";
+    ctx.beginPath();
+    ctx.ellipse(0, 22, 28, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Legs
+    ctx.strokeStyle = "#161b25";
+    ctx.lineWidth = 13;
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(-9, 10);
+    ctx.lineTo(-17, 35);
+    ctx.moveTo(9, 10);
+    ctx.lineTo(17, 35);
+    ctx.stroke();
+
+    // Shoes
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(-17, 35);
+    ctx.lineTo(-25, 37);
+    ctx.moveTo(17, 35);
+    ctx.lineTo(25, 37);
+    ctx.stroke();
+
+    // Shirt
+    ctx.fillStyle = "#152b52";
+    ctx.fillRect(-20, -28, 40, 42);
+
+    // Number
+    ctx.fillStyle = "white";
+    ctx.font = "bold 18px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("10", 0, -3);
+
+    // Head
+    ctx.fillStyle = "#d99b72";
+    ctx.beginPath();
+    ctx.arc(0, -42, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#33251e";
+    ctx.beginPath();
+    ctx.arc(0, -47, 14, Math.PI, 0);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function drawBall() {
+    ctx.save();
+    ctx.translate(ball.x, ball.y);
+
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+    ctx.arc(0, 0, ball.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#111";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#111";
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+function drawGame() {
+    if (!gameRunning) return;
+
+    drawField();
+
+    if (shotMoving) {
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        ball.vx *= 0.992;
+        ball.vy *= 0.992;
+
+        // Keeper follows the shot's direction
+        keeper.x += (keeper.target - keeper.x) * 0.09;
+
+        if (ball.y < 112) {
+            if (ball.x > 315 && ball.x < 585 && Math.abs(ball.x - keeper.x) < 52) {
+                misses++;
+                document.getElementById("gameMessage").textContent = "SAVED! The goalkeeper got it!";
+                resetAfterShot();
+            } else if (ball.x > 315 && ball.x < 585) {
+                goals++;
+                document.getElementById("gameMessage").textContent = "GOOOOAL! ⚽";
+                resetAfterShot();
+            } else {
+                misses++;
+                document.getElementById("gameMessage").textContent = "Missed the goal! Try again!";
+                resetAfterShot();
+            }
+        }
+
+        if (ball.x < 10 || ball.x > 890 || ball.y > 510) {
+            misses++;
+            document.getElementById("gameMessage").textContent = "Shot missed!";
+            resetAfterShot();
+        }
+    } else {
+        // Move the goalkeeper gently from side to side
+        keeper.x += (keeper.target - keeper.x) * 0.035;
+    }
+
+    drawKeeper();
+    drawPlayer();
+    drawBall();
+
+    updateScoreboard();
+    animation = requestAnimationFrame(drawGame);
+}
+
+function resetAfterShot() {
+    shotMoving = false;
+    ball.vx = 0;
+    ball.vy = 0;
+    shotResultTimer = 0;
+
+    setTimeout(() => {
+        if (!gameRunning) return;
+
+        ball.x = player.x;
+        ball.y = player.y - 40;
+        keeper.target = 450;
+        document.getElementById("gameMessage").textContent =
+            "Move into position and take another shot!";
+    }, 900);
+}
+
+function movePlayer(dx, dy) {
+    if (!gameRunning || shotMoving) return;
+
+    player.x = Math.max(50, Math.min(850, player.x + dx));
+    player.y = Math.max(200, Math.min(470, player.y + dy));
+
+    if (Math.hypot(player.x - ball.x, player.y - ball.y) > 85) {
+        ball.x = player.x;
+        ball.y = player.y - 38;
+    }
+}
+
+function kickBall() {
+    if (!gameRunning || shotMoving) return;
+
+    const distance = Math.hypot(player.x - ball.x, player.y - ball.y);
+
+    if (distance > 85) {
+        document.getElementById("gameMessage").textContent =
+            "Get closer to the ball before kicking!";
+        return;
+    }
+
+    shotMoving = true;
+
+    // Aim roughly toward the goal, with a little left/right variation
+    const aim = (player.x - 450) * 0.025;
+    ball.x = player.x;
+    ball.y = player.y - 38;
+    ball.vx = aim;
+    ball.vy = -10;
+
+    keeper.target = 315 + Math.random() * 270;
+
+    document.getElementById("gameMessage").textContent = "SHOT! Can you beat the keeper?";
+}
+
+function endGame() {
+    gameRunning = false;
+    clearInterval(timer);
+    cancelAnimationFrame(animation);
+
+    document.getElementById("gamePanel").classList.add("hidden");
+    document.getElementById("finalScreen").classList.remove("hidden");
+
+    document.getElementById("finalGoals").textContent = goals + " GOALS!";
+    document.getElementById("finalMessage").textContent =
+        "You scored " + goals + " goals and had " + misses + " missed shots!";
+}
+
+function restartAll() {
+    clearInterval(timer);
+    cancelAnimationFrame(animation);
+
+    questionIndex = 0;
+
+    document.getElementById("finalScreen").classList.add("hidden");
+    document.getElementById("welcome").classList.remove("hidden");
+}
+
+// KEYBOARD CONTROLS
+document.addEventListener("keydown", event => {
+    const key = event.key.toLowerCase();
+
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(key)) {
+        event.preventDefault();
+    }
+
+    if (key === "arrowup" || key === "w") movePlayer(0, -12);
+    if (key === "arrowdown" || key === "s") movePlayer(0, 12);
+    if (key === "arrowleft" || key === "a") movePlayer(-12, 0);
+    if (key === "arrowright" || key === "d") movePlayer(12, 0);
+    if (key === " ") kickBall();
+});
+
+// PHONE BUTTONS
+function holdButton(id, dx, dy) {
+    const button = document.getElementById(id);
+
+    button.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        movePlayer(dx, dy);
+    });
+}
+
+holdButton("up", 0, -14);
+holdButton("down", 0, 14);
+holdButton("left", -14, 0);
+holdButton("right", 14, 0);
+
+document.getElementById("kickButton").addEventListener("click", kickBall);
 </script>
 
 </body>
