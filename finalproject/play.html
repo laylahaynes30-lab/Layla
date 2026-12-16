@@ -1,5 +1,5 @@
 
-<!<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,85 +7,145 @@
 <title>Soccer Stars</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: #071b2b;
+  background: #071321;
   color: white;
   font-family: Arial, sans-serif;
   text-align: center;
 }
+
 header {
-  padding: 18px 8px;
-  background: linear-gradient(120deg,#073b35,#102b50);
-  border-bottom: 3px solid #b7ff4a;
+  padding: 15px;
+  background: linear-gradient(120deg, #071d35, #123d39);
+  border-bottom: 3px solid #baff45;
 }
-h1 { color: #b7ff4a; margin: 5px; }
-h2 { color: #c8ff75; }
+
+header h1 {
+  margin: 4px;
+  color: #c6ff59;
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+header p { margin: 5px; color: #d7e8ef; }
+
 .panel {
   width: 94%;
-  max-width: 850px;
+  max-width: 1050px;
   margin: 22px auto;
-  padding: 20px;
-  background: #122d43;
-  border: 2px solid #42657c;
-  border-radius: 18px;
+  padding: 24px;
+  background: #10283b;
+  border: 1px solid #31556b;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px #0008;
 }
+
+h2 { color: #c6ff59; }
+
 button {
   border: 0;
-  border-radius: 10px;
-  padding: 13px 18px;
-  margin: 6px;
-  background: #b7ff4a;
-  color: #102b25;
-  font-weight: bold;
+  border-radius: 9px;
+  padding: 14px 24px;
+  margin: 7px;
+  background: #c6ff59;
+  color: #10251c;
   font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
 }
-button:disabled { opacity: .5; }
+
+button:hover { background: #e0ff9e; transform: translateY(-2px); }
+button:disabled { opacity: .5; cursor: default; }
+
 .hidden { display: none !important; }
+
 .answer {
   display: block;
   width: 90%;
-  max-width: 450px;
-  margin: 10px auto;
-  background: #244b63;
+  max-width: 500px;
+  margin: 12px auto;
+  background: #24465d;
   color: white;
-  border: 2px solid #7192a8;
+  border: 1px solid #6a8ba0;
 }
-#question { font-size: 21px; margin: 24px 0; }
-#feedback { min-height: 25px; color: #c8ff75; }
+
+.answer:hover { background: #32647d; }
+
+#question { font-size: 23px; margin: 25px 0; }
+#feedback { min-height: 28px; color: #c6ff59; }
+
 .scoreboard {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
+  gap: 18px;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 19px;
-  font-weight: bold;
-  margin: 12px;
+  margin: 12px auto 18px;
 }
-canvas {
+
+.stat {
+  background: #071a2b;
+  border: 1px solid #547184;
+  border-radius: 10px;
+  padding: 10px 22px;
+  min-width: 125px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.stat span {
+  color: #c6ff59;
+  font-size: 23px;
+}
+
+#field {
   display: block;
   width: 100%;
+  max-width: 1000px;
   height: auto;
-  border: 3px solid white;
-  border-radius: 12px;
-  touch-action: none;
+  margin: auto;
+  border: 3px solid #d9edeb;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px #0009;
+  background: #153b2b;
 }
-.controls { margin: 10px auto; }
-.controls button {
-  width: 62px;
-  height: 55px;
-  font-size: 23px;
-  touch-action: none;
+
+#message {
+  min-height: 28px;
+  color: #c6ff59;
+  font-size: 18px;
+  font-weight: bold;
 }
-#kick {
-  width: 125px;
-  background: #ffc83d;
-  font-size: 17px;
+
+.instructions {
+  color: #d6e4eb;
+  font-size: 15px;
+  margin: 10px;
 }
-#message { color: #c8ff75; min-height: 25px; }
+
+.key {
+  display: inline-block;
+  background: #263e50;
+  border: 1px solid #7692a5;
+  border-radius: 5px;
+  padding: 4px 9px;
+  color: white;
+  font-weight: bold;
+  margin: 2px;
+}
+
+#finished h1 { color: #c6ff59; font-size: 42px; }
+
+@media (max-width: 650px) {
+  .panel { padding: 12px; }
+  header h1 { font-size: 25px; }
+  .stat { min-width: 90px; padding: 8px; font-size: 14px; }
+  .stat span { font-size: 19px; }
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -95,47 +155,44 @@ canvas {
 
 <section class="panel" id="welcome">
   <h2>WELCOME TO SOCCER STARS!</h2>
-  <p>Answer the soccer trivia questions, then get ready to play!</p>
+  <p>First, test your soccer knowledge. Then step onto the field and take on the goalkeeper!</p>
+  <p>🏟️  Trivia • Soccer Match • Penalty Shots • Goals</p>
   <button onclick="beginTrivia()">START GAME</button>
 </section>
 
 <section class="panel hidden" id="quiz">
-  <h2>SOCCER TRIVIA</h2>
+  <h2>⚽ SOCCER CHALLENGE</h2>
   <p id="number"></p>
   <div id="question"></div>
   <div id="answers"></div>
   <p id="feedback"></p>
-  <button id="next" class="hidden" onclick="nextQuestion()">NEXT</button>
+  <button id="next" class="hidden" onclick="nextQuestion()">NEXT QUESTION</button>
 </section>
 
 <section class="panel hidden" id="game">
-  <h2>🏟️ THE SOCCER FIELD</h2>
+  <h2>🏟️ CHAMPIONSHIP MATCH</h2>
+
   <div class="scoreboard">
-    <span>⚽ Goals: <span id="goals">0</span></span>
-    <span>⏱️ Time: <span id="time">45</span></span>
-    <span>🥅 Saves: <span id="saves">0</span></span>
+    <div class="stat">⚽ GOALS<br><span id="goals">0</span></div>
+    <div class="stat">⏱️ TIME<br><span id="time">45</span></div>
+    <div class="stat">🥅 SAVES<br><span id="saves">0</span></div>
   </div>
 
-  <canvas id="field" width="800" height="520"></canvas>
+  <canvas id="field" width="1000" height="620"></canvas>
 
-  <p id="message">Move your player and get ready to shoot!</p>
-  <p>Move with the arrows. Get near the ball and press KICK!</p>
-
-  <div class="controls">
-    <button id="up">⬆️</button>
-  </div>
-  <div class="controls">
-    <button id="left">⬅️</button>
-    <button id="down">⬇️</button>
-    <button id="right">➡️</button>
-    <button id="kick">⚽ KICK!</button>
-  </div>
+  <p id="message">The match is ready. Get out there and score!</p>
+  <p class="instructions">
+    MOVE: <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span>
+    or <span class="key">↑</span><span class="key">←</span><span class="key">↓</span><span class="key">→</span>
+    &nbsp; KICK: <span class="key">SPACE</span>
+  </p>
 </section>
 
 <section class="panel hidden" id="finished">
   <h2>🏆 FULL TIME!</h2>
   <h1 id="finalScore"></h1>
   <p id="finalText"></p>
+  <p>Great match! Ready to play again?</p>
   <button onclick="playAgain()">PLAY AGAIN</button>
 </section>
 
@@ -153,55 +210,70 @@ const questions = [
 
 let qIndex = 0;
 
+function show(id) {
+  document.getElementById(id).classList.remove("hidden");
+}
+function hide(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
 function beginTrivia() {
   hide("welcome");
   show("quiz");
   showQuestion();
 }
+
 function showQuestion() {
-  let q = questions[qIndex];
+  const q = questions[qIndex];
   document.getElementById("number").textContent =
-    "Question " + (qIndex + 1) + " of " + questions.length;
+    "QUESTION " + (qIndex + 1) + " OF " + questions.length;
   document.getElementById("question").textContent = q[0];
   document.getElementById("feedback").textContent = "";
   hide("next");
-  let area = document.getElementById("answers");
+
+  const area = document.getElementById("answers");
   area.innerHTML = "";
-  q[1].forEach((answer,i) => {
-    let b = document.createElement("button");
+
+  q[1].forEach((answer, i) => {
+    const b = document.createElement("button");
     b.className = "answer";
     b.textContent = answer;
     b.onclick = () => chooseAnswer(i);
     area.appendChild(b);
   });
 }
+
 function chooseAnswer(i) {
   document.querySelectorAll(".answer").forEach(b => b.disabled = true);
-  let correct = questions[qIndex][2];
+  const correct = questions[qIndex][2];
+
   document.getElementById("feedback").textContent =
-    i === correct ? "Correct! Great job! ⚽" :
-    "The correct answer is " + questions[qIndex][1][correct] + ".";
+    i === correct ? "CORRECT! GREAT JOB! ⚽" :
+    "Not quite! The correct answer is " + questions[qIndex][1][correct] + ".";
+
   show("next");
 }
+
 function nextQuestion() {
   qIndex++;
-  if (qIndex < questions.length) showQuestion();
-  else {
+  if (qIndex < questions.length) {
+    showQuestion();
+  } else {
     hide("quiz");
     startMatch();
   }
 }
-function show(id) { document.getElementById(id).classList.remove("hidden"); }
-function hide(id) { document.getElementById(id).classList.add("hidden"); }
 
-// GAME SETUP
+// GAME
 const canvas = document.getElementById("field");
 const ctx = canvas.getContext("2d");
-let player, ball, keeper, goals, saves, timeLeft;
+
+let player, ball, keeper;
+let goals = 0, saves = 0, timeLeft = 45;
 let running = false, shooting = false;
 let timer, frame, lastTime = 0;
 let keeperDirection = 1;
-let shotMessageTimer = 0;
+let shotResult = false;
 const held = {};
 
 function startMatch() {
@@ -209,22 +281,29 @@ function startMatch() {
   goals = 0;
   saves = 0;
   timeLeft = 45;
-  player = {x:400,y:420};
-  ball = {x:400,y:385,vx:0,vy:0};
-  keeper = {x:400};
+
+  player = { x: 500, y: 535 };
+  ball = { x: 500, y: 493, vx: 0, vy: 0 };
+  keeper = { x: 500, target: 500, dive: 0 };
+
   shooting = false;
+  shotResult = false;
   running = true;
   updateBoard();
+
   document.getElementById("message").textContent =
-    "The match has started! Get the ball and score!";
+    "KICK OFF! Move around the field and score!";
+
   clearInterval(timer);
   cancelAnimationFrame(frame);
+
   timer = setInterval(() => {
     if (!running) return;
     timeLeft--;
     updateBoard();
     if (timeLeft <= 0) finishMatch();
-  },1000);
+  }, 1000);
+
   lastTime = 0;
   frame = requestAnimationFrame(loop);
 }
@@ -235,149 +314,356 @@ function updateBoard() {
   document.getElementById("time").textContent = timeLeft;
 }
 
-function drawField() {
-  ctx.fillStyle = "#238b3b";
-  ctx.fillRect(0,0,800,520);
-  for(let i=0;i<8;i++){
-    ctx.fillStyle = i%2 ? "#258b3b" : "#207d34";
-    ctx.fillRect(i*100,0,100,520);
+// STADIUM BACKGROUND
+function drawStadium() {
+  const sky = ctx.createLinearGradient(0, 0, 0, 620);
+  sky.addColorStop(0, "#07162b");
+  sky.addColorStop(1, "#173b45");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 1000, 620);
+
+  // Stadium roof
+  ctx.fillStyle = "#101e30";
+  ctx.fillRect(0, 0, 1000, 125);
+  ctx.fillStyle = "#263c4e";
+  ctx.fillRect(0, 110, 1000, 16);
+
+  // Stadium lights
+  for (let x of [80, 920]) {
+    ctx.fillStyle = "#f9f2c5";
+    ctx.fillRect(x - 35, 35, 70, 12);
+    ctx.shadowColor = "#fff3a1";
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = "#ffffff";
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.arc(x - 26 + i * 13, 41, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
   }
-  ctx.strokeStyle = "white";
-  ctx.lineWidth = 4;
-  ctx.strokeRect(20,15,760,490);
-  ctx.beginPath();
-  ctx.moveTo(20,260); ctx.lineTo(780,260);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(400,260,60,0,Math.PI*2);
-  ctx.stroke();
-  ctx.strokeRect(245,15,310,145);
-  ctx.strokeRect(325,15,150,70);
-  ctx.fillStyle = "#dcecf2";
-  ctx.fillRect(300,8,200,12);
-  ctx.strokeStyle = "white";
-  ctx.strokeRect(300,8,200,75);
-  ctx.strokeStyle = "#d9e7eb";
-  ctx.lineWidth = 1;
-  for(let x=310;x<500;x+=15){
-    ctx.beginPath(); ctx.moveTo(x,10); ctx.lineTo(x,82); ctx.stroke();
+
+  // Crowd stands
+  ctx.fillStyle = "#24364b";
+  ctx.fillRect(0, 125, 1000, 82);
+
+  const crowdColors = ["#f4d35e","#e85d75","#65c8db","#eeeeee","#a6e36c","#b99aff"];
+  for (let row = 0; row < 4; row++) {
+    for (let x = 12; x < 1000; x += 18) {
+      ctx.fillStyle = crowdColors[(x + row * 13) % crowdColors.length];
+      ctx.beginPath();
+      ctx.arc(x, 137 + row * 17, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
-  for(let y=20;y<83;y+=13){
-    ctx.beginPath(); ctx.moveTo(300,y); ctx.lineTo(500,y); ctx.stroke();
-  }
+
+  // Advertising boards
+  ctx.fillStyle = "#d7f45c";
+  ctx.fillRect(0, 200, 1000, 12);
+  ctx.fillStyle = "#112c38";
+  ctx.font = "bold 12px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("SOCCER STARS  •  CHAMPIONSHIP  •  SOCCER STARS", 500, 209);
 }
 
+// FIELD
+function drawField() {
+  drawStadium();
+
+  const grass = ctx.createLinearGradient(0, 215, 0, 620);
+  grass.addColorStop(0, "#238d48");
+  grass.addColorStop(1, "#0b5c31");
+  ctx.fillStyle = grass;
+  ctx.fillRect(35, 215, 930, 405);
+
+  // Grass stripes
+  for (let i = 0; i < 10; i++) {
+    ctx.fillStyle = i % 2 === 0 ? "#ffffff0b" : "#001b1014";
+    ctx.fillRect(35 + i * 93, 215, 93, 405);
+  }
+
+  // Field lines
+  ctx.strokeStyle = "#efffee";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(55, 225, 890, 375);
+
+  // Halfway line and circle
+  ctx.beginPath();
+  ctx.moveTo(55, 410);
+  ctx.lineTo(945, 410);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(500, 410, 65, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Penalty area
+  ctx.strokeRect(300, 225, 400, 145);
+  ctx.strokeRect(390, 225, 220, 75);
+
+  // Goal
+  ctx.fillStyle = "#dbe9ee";
+  ctx.fillRect(365, 218, 270, 12);
+  ctx.fillStyle = "#ffffff15";
+  ctx.fillRect(380, 230, 240, 54);
+
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 7;
+  ctx.strokeRect(375, 220, 250, 65);
+
+  ctx.strokeStyle = "#dce8ee";
+  ctx.lineWidth = 1.5;
+  for (let x = 390; x < 620; x += 18) {
+    ctx.beginPath();
+    ctx.moveTo(x, 222);
+    ctx.lineTo(x, 283);
+    ctx.stroke();
+  }
+  for (let y = 235; y < 283; y += 12) {
+    ctx.beginPath();
+    ctx.moveTo(378, y);
+    ctx.lineTo(622, y);
+    ctx.stroke();
+  }
+
+  // Penalty spot
+  ctx.fillStyle = "white";
+  ctx.beginPath();
+  ctx.arc(500, 345, 4, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// GOALKEEPER
 function drawKeeper() {
   ctx.save();
-  ctx.translate(keeper.x,115);
-  ctx.fillStyle="#d69a70";
-  ctx.beginPath(); ctx.arc(0,-19,14,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#27221f";
-  ctx.beginPath(); ctx.arc(0,-24,14,Math.PI,0); ctx.fill();
-  ctx.fillStyle="#16a65c";
-  ctx.fillRect(-20,-5,40,42);
-  ctx.strokeStyle="#d69a70";
-  ctx.lineWidth=11;
-  ctx.lineCap="round";
+  ctx.translate(keeper.x, 270);
+
+  if (keeper.dive > 0) {
+    ctx.rotate(keeper.dive);
+  }
+
+  // Shadow
+  ctx.fillStyle = "#062a1c88";
   ctx.beginPath();
-  ctx.moveTo(-17,3); ctx.lineTo(-40,19);
-  ctx.moveTo(17,3); ctx.lineTo(40,19);
-  ctx.stroke();
-  ctx.fillStyle="white";
-  ctx.beginPath();
-  ctx.arc(-43,20,9,0,Math.PI*2);
-  ctx.arc(43,20,9,0,Math.PI*2);
+  ctx.ellipse(0, 48, 38, 9, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle="#152c50";
-  ctx.lineWidth=13;
+
+  // Legs
+  ctx.strokeStyle = "#14294e";
+  ctx.lineWidth = 17;
+  ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-9,35); ctx.lineTo(-16,57);
-  ctx.moveTo(9,35); ctx.lineTo(16,57);
+  ctx.moveTo(-10, 23);
+  ctx.lineTo(-20, 48);
+  ctx.moveTo(10, 23);
+  ctx.lineTo(20, 48);
   ctx.stroke();
+
+  // Body
+  ctx.fillStyle = "#f2bd32";
+  ctx.beginPath();
+  ctx.roundRect(-23, -13, 46, 45, 9);
+  ctx.fill();
+
+  // Arms
+  ctx.strokeStyle = "#d99b72";
+  ctx.lineWidth = 13;
+  ctx.beginPath();
+  ctx.moveTo(-19, -5);
+  ctx.lineTo(-45, 14);
+  ctx.moveTo(19, -5);
+  ctx.lineTo(45, 14);
+  ctx.stroke();
+
+  // Gloves
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(-48, 16, 12, 0, Math.PI * 2);
+  ctx.arc(48, 16, 12, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Head
+  ctx.fillStyle = "#c98d65";
+  ctx.beginPath();
+  ctx.arc(0, -30, 17, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#29201d";
+  ctx.beginPath();
+  ctx.arc(0, -35, 17, Math.PI, 0);
+  ctx.fill();
+
   ctx.restore();
 }
 
+// PLAYER
 function drawPlayer() {
   ctx.save();
-  ctx.translate(player.x,player.y);
-  ctx.fillStyle="#123c20";
-  ctx.beginPath(); ctx.ellipse(0,23,25,8,0,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle="#171d28";
-  ctx.lineWidth=12;
-  ctx.lineCap="round";
+  ctx.translate(player.x, player.y);
+
+  // Shadow
+  ctx.fillStyle = "#04251488";
   ctx.beginPath();
-  ctx.moveTo(-9,8); ctx.lineTo(-16,31);
-  ctx.moveTo(9,8); ctx.lineTo(16,31);
+  ctx.ellipse(0, 34, 31, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Legs
+  ctx.strokeStyle = "#101d36";
+  ctx.lineWidth = 16;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-11, 12);
+  ctx.lineTo(-20, 40);
+  ctx.moveTo(11, 12);
+  ctx.lineTo(20, 40);
   ctx.stroke();
-  ctx.fillStyle="#152e65";
-  ctx.fillRect(-19,-29,38,40);
-  ctx.fillStyle="white";
-  ctx.font="bold 17px Arial";
-  ctx.textAlign="center";
-  ctx.fillText("10",0,-4);
-  ctx.fillStyle="#d69a70";
-  ctx.beginPath(); ctx.arc(0,-43,14,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle="#33251e";
-  ctx.beginPath(); ctx.arc(0,-48,14,Math.PI,0); ctx.fill();
+
+  // Shoes
+  ctx.fillStyle = "#f5f5f5";
+  ctx.fillRect(-30, 35, 18, 8);
+  ctx.fillRect(12, 35, 18, 8);
+
+  // Shirt
+  ctx.fillStyle = "#1766e8";
+  ctx.beginPath();
+  ctx.roundRect(-23, -34, 46, 52, 8);
+  ctx.fill();
+
+  // Shirt detail
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(-3, -32, 6, 48);
+  ctx.font = "bold 19px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("10", 0, -3);
+
+  // Arms
+  ctx.strokeStyle = "#c98d65";
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.moveTo(-20, -25);
+  ctx.lineTo(-35, -4);
+  ctx.moveTo(20, -25);
+  ctx.lineTo(35, -4);
+  ctx.stroke();
+
+  // Head
+  ctx.fillStyle = "#c98d65";
+  ctx.beginPath();
+  ctx.arc(0, -50, 17, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Hair
+  ctx.fillStyle = "#30221d";
+  ctx.beginPath();
+  ctx.arc(0, -55, 17, Math.PI, 0);
+  ctx.fill();
+
   ctx.restore();
 }
 
+// SOCCER BALL
 function drawBall() {
-  ctx.fillStyle="white";
-  ctx.beginPath(); ctx.arc(ball.x,ball.y,12,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle="#17212a"; ctx.lineWidth=2; ctx.stroke();
-  ctx.fillStyle="#17212a";
-  ctx.beginPath(); ctx.arc(ball.x,ball.y,4,0,Math.PI*2); ctx.fill();
+  ctx.save();
+  ctx.translate(ball.x, ball.y);
+
+  ctx.fillStyle = "#00000055";
+  ctx.beginPath();
+  ctx.ellipse(3, 12, 15, 6, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.arc(0, 0, 13, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#111827";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  ctx.fillStyle = "#111827";
+  ctx.beginPath();
+  ctx.arc(0, 0, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(-7, -6, 3, 0, Math.PI * 2);
+  ctx.arc(7, -6, 3, 0, Math.PI * 2);
+  ctx.arc(-7, 7, 3, 0, Math.PI * 2);
+  ctx.arc(7, 7, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
 }
 
 function loop(timestamp) {
   if (!running) return;
-  let dt = lastTime ? Math.min((timestamp-lastTime)/16.67,2) : 1;
+
+  const dt = lastTime ? Math.min((timestamp - lastTime) / 16.67, 2) : 1;
   lastTime = timestamp;
 
   if (!shooting) {
     let dx = 0, dy = 0;
-    if(held.up) dy--;
-    if(held.down) dy++;
-    if(held.left) dx--;
-    if(held.right) dx++;
-    if(dx && dy){dx *= .707; dy *= .707;}
-    player.x = clamp(player.x + dx*4*dt,45,755);
-    player.y = clamp(player.y + dy*4*dt,205,470);
 
-    if(Math.hypot(player.x-ball.x,player.y-ball.y)<55){
-      ball.x = player.x;
-      ball.y = player.y-36;
+    if (held.up) dy--;
+    if (held.down) dy++;
+    if (held.left) dx--;
+    if (held.right) dx++;
+
+    if (dx && dy) {
+      dx *= .707;
+      dy *= .707;
     }
-    keeper.x += keeperDirection*1.5*dt;
-    if(keeper.x>475 || keeper.x<325) keeperDirection *= -1;
-  } else {
-    ball.x += ball.vx*dt;
-    ball.y += ball.vy*dt;
-    ball.vx *= Math.pow(.995,dt);
-    ball.vy *= Math.pow(.995,dt);
-    keeper.x += (keeper.target-keeper.x)*.09*dt;
 
-    if(ball.y < 120){
-      if(ball.x > 300 && ball.x < 500 && Math.abs(ball.x-keeper.x)<48){
-        saves++;
-        showMessage("SAVED! The goalkeeper blocked it!");
-      } else if(ball.x > 300 && ball.x < 500){
-        goals++;
-        showMessage("GOOOOAL! What a shot! ⚽");
+    player.x = clamp(player.x + dx * 4.5 * dt, 85, 915);
+    player.y = clamp(player.y + dy * 4.5 * dt, 330, 555);
+
+    if (Math.hypot(player.x - ball.x, player.y - ball.y) < 60) {
+      ball.x = player.x;
+      ball.y = player.y - 42;
+    }
+
+    keeper.x += keeperDirection * 1.8 * dt;
+    if (keeper.x > 565 || keeper.x < 435) keeperDirection *= -1;
+  } else {
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+    ball.vx *= Math.pow(.997, dt);
+    ball.vy *= Math.pow(.997, dt);
+
+    keeper.x += (keeper.target - keeper.x) * .12 * dt;
+
+    if (!shotResult && ball.y <= 290) {
+      shotResult = true;
+
+      if (ball.x > 375 && ball.x < 625) {
+        if (Math.abs(ball.x - keeper.x) < 55) {
+          saves++;
+          keeper.dive = ball.x < keeper.x ? -.65 : .65;
+          showMessage("🧤 AMAZING SAVE! The goalkeeper blocked it!");
+        } else {
+          goals++;
+          showMessage("⚽ GOOOOAL! WHAT A SHOT!");
+        }
       } else {
         saves++;
-        showMessage("Wide of the goal! Try again!");
+        showMessage("SO CLOSE! Your shot went wide!");
       }
+
       updateBoard();
-      shooting = false;
+
       setTimeout(() => {
-        if(!running) return;
-        player.x=400; player.y=420;
-        ball.x=400; ball.y=384;
-        ball.vx=0; ball.vy=0;
-        keeper.x=400;
-      },900);
+        if (!running) return;
+        player.x = 500;
+        player.y = 535;
+        ball.x = 500;
+        ball.y = 493;
+        ball.vx = 0;
+        ball.vy = 0;
+        keeper.x = 500;
+        keeper.dive = 0;
+        shooting = false;
+        shotResult = false;
+      }, 1200);
     }
   }
 
@@ -385,75 +671,79 @@ function loop(timestamp) {
   drawKeeper();
   drawPlayer();
   drawBall();
+
   frame = requestAnimationFrame(loop);
 }
 
-function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
-function showMessage(text){
-  document.getElementById("message").textContent=text;
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function showMessage(message) {
+  document.getElementById("message").textContent = message;
 }
 
 function kick() {
-  if(!running || shooting) return;
-  if(Math.hypot(player.x-ball.x,player.y-ball.y)>65){
-    showMessage("Move closer to the ball first!");
+  if (!running || shooting) return;
+
+  if (Math.hypot(player.x - ball.x, player.y - ball.y) > 65) {
+    showMessage("Move closer to the ball before kicking!");
     return;
   }
+
   shooting = true;
+  shotResult = false;
   ball.x = player.x;
-  ball.y = player.y-36;
-  ball.vx = (player.x-400)*.018;
-  ball.vy = -11;
-  keeper.target = 300+Math.random()*200;
-  showMessage("SHOT! Can you beat the goalkeeper?");
+  ball.y = player.y - 42;
+  ball.vx = (player.x - 500) * .025;
+  ball.vy = -12;
+  keeper.target = 390 + Math.random() * 220;
+
+  showMessage("⚽ SHOT! CAN YOU BEAT THE GOALKEEPER?");
 }
 
 // KEYBOARD CONTROLS
-document.addEventListener("keydown",e=>{
-  let k=e.key.toLowerCase();
-  if(["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)) e.preventDefault();
-  if(k==="arrowup"||k==="w") held.up=true;
-  if(k==="arrowdown"||k==="s") held.down=true;
-  if(k==="arrowleft"||k==="a") held.left=true;
-  if(k==="arrowright"||k==="d") held.right=true;
-  if(k===" ") kick();
-});
-document.addEventListener("keyup",e=>{
-  let k=e.key.toLowerCase();
-  if(k==="arrowup"||k==="w") held.up=false;
-  if(k==="arrowdown"||k==="s") held.down=false;
-  if(k==="arrowleft"||k==="a") held.left=false;
-  if(k==="arrowright"||k==="d") held.right=false;
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+
+  if (["arrowup","arrowdown","arrowleft","arrowright"," "].includes(k)) {
+    e.preventDefault();
+  }
+
+  if (k === "arrowup" || k === "w") held.up = true;
+  if (k === "arrowdown" || k === "s") held.down = true;
+  if (k === "arrowleft" || k === "a") held.left = true;
+  if (k === "arrowright" || k === "d") held.right = true;
+  if (k === " ") kick();
 });
 
-// TOUCH CONTROLS
-function bindMove(id,key){
-  const b=document.getElementById(id);
-  b.addEventListener("pointerdown",e=>{e.preventDefault();held[key]=true;});
-  ["pointerup","pointercancel","pointerleave"].forEach(type=>
-    b.addEventListener(type,()=>held[key]=false)
-  );
-}
-bindMove("up","up");
-bindMove("down","down");
-bindMove("left","left");
-bindMove("right","right");
-document.getElementById("kick").addEventListener("click",kick);
+document.addEventListener("keyup", e => {
+  const k = e.key.toLowerCase();
 
-function finishMatch(){
-  running=false;
+  if (k === "arrowup" || k === "w") held.up = false;
+  if (k === "arrowdown" || k === "s") held.down = false;
+  if (k === "arrowleft" || k === "a") held.left = false;
+  if (k === "arrowright" || k === "d") held.right = false;
+});
+
+function finishMatch() {
+  running = false;
   clearInterval(timer);
   cancelAnimationFrame(frame);
+
   hide("game");
   show("finished");
-  document.getElementById("finalScore").textContent=goals+" GOALS!";
-  document.getElementById("finalText").textContent=
-    "You scored "+goals+" goals and the goalkeeper made "+saves+" saves!";
+
+  document.getElementById("finalScore").textContent = goals + " GOALS!";
+  document.getElementById("finalText").textContent =
+    "You scored " + goals + " goals and the goalkeeper made " + saves + " saves!";
 }
-function playAgain(){
+
+function playAgain() {
   clearInterval(timer);
   cancelAnimationFrame(frame);
-  qIndex=0;
+  qIndex = 0;
+  running = false;
   hide("finished");
   show("welcome");
 }
